@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tldr-rag"
+version = "0.1.0"
+description = "Semantic and cross-lingual retrieval over tldr-pages"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rafael Harana" }]
+keywords = ["tldr", "rag", "embeddings", "pgvector", "semantic-search", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "sentence-transformers>=3.0",
+    "psycopg[binary]>=3.1",
+    "pgvector>=0.3",
+]
+
+[project.optional-dependencies]
+answer = ["anthropic>=0.40"]
+dev = ["pytest>=8", "black>=24", "flake8>=7"]
+
+[project.urls]
+Homepage = "https://github.com/rharana/tldr-rag"
+Repository = "https://github.com/rharana/tldr-rag"
+Issues = "https://github.com/rharana/tldr-rag/issues"
+
+[project.scripts]
+tldr-rag = "tldr_rag.cli:main"
+
+[tool.setuptools]
+packages = ["tldr_rag"]
+
+[tool.setuptools.package-data]
+tldr_rag = ["schema.sql"]
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
